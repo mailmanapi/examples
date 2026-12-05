@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mailmanapi": {
+      "url": "https://mailmanapi.com/mcp"
+    }
+  }
+}

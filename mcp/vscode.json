@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "mailmanapi": {
+      "type": "http",
+      "url": "https://mailmanapi.com/mcp"
+    }
+  }
+}
