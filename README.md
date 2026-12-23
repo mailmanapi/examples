@@ -4,6 +4,13 @@ MailmanAPI is a postal mail API. It prints and mails US letters, Certified Mail 
 mail a letter in one call, up to a price you set. Or make a free draft with no account or key: you get a print preview, the
 price and a link, and it is mailed once a person opens the link and pays. (Not related to GNU Mailman, the mailing-list software.)
 
+It prints your letter, puts it in an envelope with postage and mails it by USPS, from $1.67 for one page, with no account
+needed.
+
+Worked examples by task (an invoice reminder, a letter your user pays for, a return receipt, webhooks, HTML, postcards):
+[Node](https://github.com/mailmanapi/mailmanapi-js/blob/main/docs/examples.md) and
+[Python](https://github.com/mailmanapi/mailmanapi-python/blob/main/docs/examples.md).
+
 **Connect an AI agent (MCP):**
 
 ```sh
