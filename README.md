@@ -4,8 +4,23 @@ MailmanAPI is a postal mail API. It prints and mails US letters, Certified Mail 
 mail a letter in one call, up to a price you set. Or make a free draft with no account or key: you get a print preview, the
 price and a link, and it is mailed once a person opens the link and pays. (Not related to GNU Mailman, the mailing-list software.)
 
-It prints your letter, puts it in an envelope with postage and mails it by USPS, from $1.67 for one page, with no account
-needed.
+It prints your letter, puts it in an envelope with postage and mails it by USPS. One page is $1.67 First-Class, $9.80 by
+Certified Mail and $13.16 by Certified Mail with an electronic return receipt. No account needed.
+
+## Mail one letter, with nothing to install
+
+Open a link to the order form with the letter and both addresses already in it. ChatGPT, Claude or any other assistant can
+write that link for you from this example:
+
+```text
+https://mailmanapi.com/send?ref=ai-link#service=first_class&to_name=R.%20Okafor&to_line1=700%20Poplar%20St&to_city=Macon&to_state=GA&to_zip=31201&from_name=Sam%20Rivera&from_line1=206%20Washington%20St%20SW&from_city=Atlanta&from_state=GA&from_zip=30334&letter=Dear%20R.%20Okafor%2C%0A%0AI%20moved%20out%20of%2012%20Elm%20Court%20on%20November%2030.%20Please%20return%20my%20%241%2C450%20deposit%20within%2014%20days.%0A%0ASincerely%2C%0ASam%20Rivera
+```
+
+`service` is `first_class`, `certified` or `certified_err`, which adds the return receipt. Percent-encode every value. You
+check the pages and pay there; nothing is mailed or charged before that. The form fills in when a person opens the link in a
+browser. An assistant that opens it sees an empty form, because only a browser reads the part after the `#`.
+
+## Examples in code
 
 Worked examples by task (an invoice reminder, a letter your user pays for, a return receipt, webhooks, HTML, postcards):
 [Node](https://github.com/mailmanapi/mailmanapi-js/blob/main/docs/examples.md) and
