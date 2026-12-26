@@ -99,8 +99,8 @@ Live prices: `curl https://mailmanapi.com/v1/products`, or price a piece without
 ## MCP tools
 
 The server at `https://mailmanapi.com/mcp` (Streamable HTTP, no sign-in) has `list_mail_types`, `quote_mail`,
-`verify_address`, `send_mail` (makes a free draft and returns the approval link), `bundle_approvals` (one link to pay
-for several drafts), `get_mail`, `cancel_mail`, and with your key `list_mail`, `get_balance` and `approve_mail`. The agent writes the letter; you check the page and price and approve.
+`verify_address`, `send_mail` (makes a free draft and returns the approval link), `draft_letters` (one letter for each
+row of a list, one link for all of them), `bundle_approvals` (one link to pay for several drafts), `get_mail`, `cancel_mail`, and with your key `list_mail`, `get_balance` and `approve_mail`. The agent writes the letter; you check the page and price and approve.
 
 ## Docs
 
