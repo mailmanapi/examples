@@ -4,8 +4,9 @@ MailmanAPI is a postal mail API. It prints and mails US letters, Certified Mail 
 mail a letter in one call, up to a price you set. Or make a free draft with no account or key: you get a print preview, the
 price and a link, and it is mailed once a person opens the link and pays. (Not related to GNU Mailman, the mailing-list software.)
 
-It prints your letter, puts it in an envelope with postage and mails it by USPS. One page is $1.67 First-Class, $9.80 by
-Certified Mail and $13.16 by Certified Mail with an electronic return receipt. No account needed.
+It prints your letter, puts it in an envelope with postage and mails it by USPS. One page by Certified Mail is $9.80, or
+$13.16 with an electronic return receipt. First-Class costs much less, and the form shows the exact price before you pay.
+No account needed.
 
 ## Mail one letter, with nothing to install
 
