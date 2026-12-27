@@ -1,6 +1,6 @@
-# MailmanAPI examples: send real US mail from code or an AI agent
+# MailmanAPI examples: send Certified Mail and letters from code or an AI agent
 
-[MailmanAPI](https://mailmanapi.com) prints letters and mails them by USPS. To mail one letter, nothing has to be connected
+[MailmanAPI](https://mailmanapi.com) prints your letter and mails it by USPS, by Certified Mail with the signed return receipt or as a regular letter. To mail one letter, nothing has to be connected
 or installed, and no account is needed: ChatGPT, Claude or any other assistant can write a link that opens the order form
 with the letter and both addresses filled in. The person opens it, checks the pages and the price, and pays by card.
 
