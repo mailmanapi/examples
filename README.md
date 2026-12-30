@@ -1,6 +1,32 @@
 # MailmanAPI examples: send Certified Mail and letters from code or an AI agent
 
-[MailmanAPI](https://mailmanapi.com) prints your letter and mails it by USPS, by Certified Mail with the signed return receipt or as a regular letter. To mail one letter, nothing has to be connected
+[MailmanAPI](https://mailmanapi.com) prints your letter and mails it by USPS, by Certified Mail with the signed return receipt or as a regular letter.
+
+## Test a letter now, without an account
+
+Each script runs as it is, with nothing to install. It gets a free test key, sends
+one letter, moves it to mailed and prints the address of the PDF we'd print. Nothing is printed or charged.
+
+```sh
+curl -sO https://raw.githubusercontent.com/mailmanapi/examples/main/examples/python/test_letter.py && python3 test_letter.py
+curl -sO https://raw.githubusercontent.com/mailmanapi/examples/main/examples/node/test-letter.mjs && node test-letter.mjs
+```
+
+**Start from a working project.** Each one mails your letters by itself, and sends a test letter with one command:
+[Python](https://github.com/mailmanapi/python-mail-letters), [Next.js](https://github.com/mailmanapi/nextjs-mail-letters),
+[Cloudflare Workers](https://github.com/mailmanapi/cloudflare-workers-mail-letters).
+
+**Code already written for Lob's API?** [It runs here after two changes](https://mailmanapi.com/guides/lob-code-without-lob-account),
+the address and the key.
+
+Building it into something? MailmanAPI is also a postal mail API. Your key can mail a letter in one call, up to a price you
+set. Or make a free draft with no account or key: you get a print preview, the price and a link, and it is mailed once a
+person opens the link and pays. See [Examples in code](#examples-in-code). (Not related to GNU Mailman, the mailing-list
+software.)
+
+## Mail one letter by hand
+
+To mail one letter, nothing has to be connected
 or installed, and no account is needed: ChatGPT, Claude or any other assistant can write a link that opens the order form
 with the letter and both addresses filled in. The person opens it, checks the pages and the price, and pays by card.
 
@@ -16,20 +42,7 @@ assistant that opens it sees an empty form, because only a browser reads the par
 One page by Certified Mail is $9.80, or $13.16 with an electronic return receipt. First-Class costs much less, and the form
 shows the exact price before anyone pays. The person can cancel for 30 minutes after paying.
 
-Building it into something? MailmanAPI is also a postal mail API. Your key can mail a letter in one call, up to a price you
-set. Or make a free draft with no account or key: you get a print preview, the price and a link, and it is mailed once a
-person opens the link and pays. See [Examples in code](#examples-in-code). (Not related to GNU Mailman, the mailing-list
-software.)
-
 ## Examples in code
-
-**Test a letter now, without an account.** Each script runs as it is, with nothing to install. It gets a free test key, sends
-one letter, moves it to mailed and prints the address of the PDF we'd print. Nothing is printed or charged.
-
-```sh
-curl -sO https://raw.githubusercontent.com/mailmanapi/examples/main/examples/python/test_letter.py && python3 test_letter.py
-curl -sO https://raw.githubusercontent.com/mailmanapi/examples/main/examples/node/test-letter.mjs && node test-letter.mjs
-```
 
 Worked examples by task (an invoice reminder, a letter your user pays for, a return receipt, webhooks, HTML, postcards):
 [Node](https://github.com/mailmanapi/mailmanapi-js/blob/main/docs/examples.md) and
