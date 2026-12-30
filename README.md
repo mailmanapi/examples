@@ -23,6 +23,14 @@ software.)
 
 ## Examples in code
 
+**Test a letter now, without an account.** Each script runs as it is, with nothing to install. It gets a free test key, sends
+one letter, moves it to mailed and prints the address of the PDF we'd print. Nothing is printed or charged.
+
+```sh
+curl -sO https://raw.githubusercontent.com/mailmanapi/examples/main/examples/python/test_letter.py && python3 test_letter.py
+curl -sO https://raw.githubusercontent.com/mailmanapi/examples/main/examples/node/test-letter.mjs && node test-letter.mjs
+```
+
 Worked examples by task (an invoice reminder, a letter your user pays for, a return receipt, webhooks, HTML, postcards):
 [Node](https://github.com/mailmanapi/mailmanapi-js/blob/main/docs/examples.md) and
 [Python](https://github.com/mailmanapi/mailmanapi-python/blob/main/docs/examples.md).
@@ -67,6 +75,7 @@ call for free, and nothing is mailed.
 | Path | What it does |
 | --- | --- |
 | [`examples/curl/send-certified-letter.sh`](examples/curl/send-certified-letter.sh) | Quote, then draft a Certified letter |
+| [`examples/python/test_letter.py`](examples/python/test_letter.py), [`examples/node/test-letter.mjs`](examples/node/test-letter.mjs) | Test a letter from key to mailed, no account |
 | [`examples/python/send_letter.py`](examples/python/send_letter.py) | The same in Python, standard library only |
 | [`examples/node/send-letter.mjs`](examples/node/send-letter.mjs) | The same in Node 18+, built-in `fetch` |
 | [`examples/python/send_now.py`](examples/python/send_now.py) | Mail it in one call with your key, in Python |
