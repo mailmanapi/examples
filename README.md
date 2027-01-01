@@ -103,6 +103,8 @@ call for free, and nothing is mailed.
 | [`examples/node/send-letter.mjs`](examples/node/send-letter.mjs) | The same in Node 18+, built-in `fetch` |
 | [`examples/python/send_now.py`](examples/python/send_now.py) | Mail it in one call with your key, in Python |
 | [`examples/node/send-now.mjs`](examples/node/send-now.mjs) | The same in Node |
+| [`notices/`](notices/) | Notice to Owner (Florida) and preliminary notice (California) for each job, in Python and Node |
+| [`crm/`](crm/) | A printed letter when a deal is won, from HubSpot or any CRM, in Python and Node |
 | [`mcp/`](mcp/) | MCP config for Cursor, VS Code, Codex and Claude Desktop |
 | [`AGENTS.md`](AGENTS.md) | Rules for a coding agent using the API |
 

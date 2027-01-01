@@ -1,0 +1,19 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Preliminary Notice & Notice to Owner API (Mechanics Lien Rights), CRM Letters: MailmanAPI Examples",
+  "description": "Send Florida Notices to Owner and California 20-day preliminary notices from software for contractors, by USPS Certified Mail, with the owner looked up. And mail a printed letter from HubSpot, Salesforce, Pipedrive or any CRM when a deal is won. Free to test, without an account.",
+  "folders": [
+    "notices",
+    "crm"
+  ],
+  "excludeFolders": [
+    "mcp"
+  ],
+  "rules": [
+    "Test it first, free and without an account: POST https://mailmanapi.com/v1/test-keys answers with a key. Nothing is printed, mailed or charged with it.",
+    "POST /v1/notices without send makes a free draft. Show the person notice_url: they read the notice and pay there.",
+    "To mail with nobody clicking, pass send: true and max_total_cents, with a live key that is allowed to send by itself and enough balance.",
+    "Use the job number, or the deal and the address, as the Idempotency-Key, and reuse it on a retry, so nothing is mailed twice.",
+    "held_on_warning means nothing went out. Check the owner or the address in the answer before you approve."
+  ]
+}
