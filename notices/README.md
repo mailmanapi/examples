@@ -44,6 +44,11 @@ notice = requests.post(f"{API}/notices", headers={
     "reference": job["number"],
 }).json()
 print(notice["owner"], notice["order_by"], notice["total_cents"], notice["notice_url"])
+# notice["status"]       "draft"
+# notice["owner"]        {"name": "...", "address": "...", "from_record": "The county's property record has the owner as ..."}
+# notice["order_by"]     "2027-02-04", a date: the last safe day to order
+# notice["total_cents"]  2400
+# notice["notice_url"]   "https://mailmanapi.com/notice/job_EXAMPLE.TOKEN", where a person reads it and pays
 ```
 
 ```js
@@ -71,6 +76,11 @@ const notice = await post("/notices", {
   reference: job.number,
 }, { Authorization: `Bearer ${key}`, "Idempotency-Key": `nto-${job.number}` }); // one notice per job
 console.log(notice.owner, notice.order_by, notice.total_cents, notice.notice_url);
+// notice.status       "draft"
+// notice.owner        { name: "...", address: "...", from_record: "The county's property record has the owner as ..." }
+// notice.order_by     "2027-02-04", a date: the last safe day to order
+// notice.total_cents  2400
+// notice.notice_url   "https://mailmanapi.com/notice/job_EXAMPLE.TOKEN", where a person reads it and pays
 ```
 
 ## The answer to POST /v1/notices
@@ -118,9 +128,35 @@ date: the last safe day to order. `total_cents` is the price of every copy toget
 
 ## California 20-day preliminary notice
 
-Use `state: "CA"` and add `price`, `contractor_address` and `lender` (`yes`, `none` or `unknown`). Send `owner_name` and
-`owner_address` too: few counties in California publish owners. The full call in Python and Node:
-https://mailmanapi.com/guides/california-preliminary-notice-api
+California needs your own estimate for all your work on the job, the contractor's address, and whether there is a lender (`yes`, `none` or `unknown`).
+Send the owner too: few counties in California publish owners. Goes on from the Python above:
+
+```python
+california = requests.post(f"{API}/notices", headers={
+    "Authorization": f"Bearer {KEY}",
+    "Idempotency-Key": "ca-1043",
+}, json={
+    "state": "CA",
+    "first_day": job["first_day"],            # the real one, from the job's records
+    "site": "1 Dr Carlton B Goodlett Pl, San Francisco, CA 94102",
+    "hired_by": "contractor",
+    "hired_by_name": "Example Builders LLC",
+    "contractor_address": "100 Van Ness Ave, San Francisco, CA 94102",
+    "owner_name": "Example Owner LLC",
+    "owner_address": "455 Golden Gate Ave, San Francisco, CA 94102",
+    "lender": "none",                         # ask, don't guess
+    "price": "12000",                         # your own estimate for all your work on this job
+    "work": "Lumber and building materials",
+    "company_name": "Example Supply Co",
+    "company_address": "200 N Spring St, Los Angeles, CA 90012",
+    "signer": "Maria Example",
+    "reference": "1043",
+}).json()
+print([r["role"] for r in california["recipients"]], california["order_by"], california["total_cents"])
+# ["Owner", "Direct contractor"] "2027-01-15" 3700      order_by is a date: the last safe day to order
+```
+
+The same in Node, and every field: https://mailmanapi.com/guides/california-preliminary-notice-api
 
 ## Build it into a contractor app or a lien deadline tracker
 
