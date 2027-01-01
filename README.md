@@ -1,10 +1,13 @@
 # MailmanAPI examples: send Certified Mail and letters from code or an AI agent
 
-Let an AI agent or your own code mail a physical letter: no signup, no account, no API key. The agent writes a
-[prefilled URL](#mail-one-letter-by-hand) with the letter and both addresses in it, or calls the API or MCP server and gets a
-payment link back. A person checks the pages and pays by card at checkout, and [MailmanAPI](https://mailmanapi.com) prints the
-letter and mails it by USPS. One page is $1.49 by First-Class, $9.80 by Certified Mail or $13.16 with the signed return receipt,
-postage included.
+Let an AI agent or your own code mail a physical letter: no signup, no account, no API key. How an agent does it, with a whole
+example:
+https://mailmanapi.com/guides/ai-agent-send-letter-no-account
+
+The agent writes a [prefilled URL](#mail-one-letter-by-hand) with the letter and both addresses in it, or calls the API or MCP
+server and gets a payment link back. A person checks the pages and pays by card at checkout, and
+[MailmanAPI](https://mailmanapi.com) prints the letter and mails it by USPS. One page is $1.49 by First-Class, $9.80 by
+Certified Mail or $13.16 with the signed return receipt, postage included.
 
 An agent that can only open web pages uses the prefilled URL and needs no POST request. The whole job as an agent skill, in
 plain text: https://raw.githubusercontent.com/mailmanapi/postal-mail-mcp/main/skills/send-postal-mail/SKILL.md
