@@ -20,6 +20,7 @@ def call(path, body=None, key=None, idempotency_key=None):
 
 KEY = os.environ.get("MAILMANAPI_KEY") or call("/test-keys")["key"]
 
+# A sample job. Yours come from your records, each with its real first day: the legal deadline counts from it.
 jobs = [{"number": "1042", "first_day": str(date.today() - timedelta(days=3)), "customer": "Example Builders LLC",
          "site": "301 S Monroe St, Tallahassee, FL 32301",
          # Leave the owner out, and we look it up in the county's property records.

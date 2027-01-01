@@ -11,6 +11,7 @@
   ],
   "rules": [
     "Test it first, free and without an account: POST https://mailmanapi.com/v1/test-keys answers with a key. Nothing is printed, mailed or charged with it.",
+    "first_day on a notice is a legal fact, and the deadline counts from it. Take it from the job's records or ask the person. Never guess or compute it; only the sample job does, so that it keeps running.",
     "POST /v1/notices without send makes a free draft. Show the person notice_url: they read the notice and pay there.",
     "To mail with nobody clicking, pass send: true and max_total_cents, with a live key that is allowed to send by itself and enough balance.",
     "Use the job number, or the deal and the address, as the Idempotency-Key, and reuse it on a retry, so nothing is mailed twice.",

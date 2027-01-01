@@ -13,6 +13,9 @@ Both files run as they are, with a free test key they get themselves: [`send_not
 [`send-notices.mjs`](send-notices.mjs). Without `send` you get a free draft. `notice_url` is a page where a person reads the
 finished notice and pays by card.
 
+`first_day` is the real first delivery or first day of work, from the job's own records: the legal deadline counts from it. If you
+don't have it, ask the person. Never guess it. Only the sample job below counts it from today, so that it keeps running.
+
 ```python
 # pip install requests
 import os, requests
@@ -21,20 +24,24 @@ from datetime import date, timedelta
 API = "https://mailmanapi.com/v1"
 KEY = os.environ.get("MAILMANAPI_KEY") or requests.post(f"{API}/test-keys").json()["key"]
 
+# A sample job. Yours comes from your records, with its real first day.
+job = {"number": "1042", "customer": "Example Builders LLC", "site": "200 S Orange Ave, Orlando, FL 32801",
+       "first_day": str(date.today() - timedelta(days=3))}
+
 notice = requests.post(f"{API}/notices", headers={
     "Authorization": f"Bearer {KEY}",
-    "Idempotency-Key": "nto-1042",            # your job number: one notice per job, however often this runs
+    "Idempotency-Key": f"nto-{job['number']}",  # one notice per job, however often this runs
 }, json={
     "state": "FL",
-    "first_day": str(date.today() - timedelta(days=3)),  # first delivery or first day of work, YYYY-MM-DD
-    "site": "200 S Orange Ave, Orlando, FL 32801",
+    "first_day": job["first_day"],            # first delivery or first day of work, YYYY-MM-DD
+    "site": job["site"],
     "hired_by": "contractor",                 # or subcontractor, sub_subcontractor
-    "hired_by_name": "Example Builders LLC",
+    "hired_by_name": job["customer"],
     "work": "Lumber and building materials",
     "company_name": "Example Supply Co",
     "company_address": "300 S Adams St, Tallahassee, FL 32301",
     "signer": "Maria Example",
-    "reference": "1042",
+    "reference": job["number"],
 }).json()
 print(notice["owner"], notice["order_by"], notice["total_cents"], notice["notice_url"])
 ```
@@ -46,18 +53,23 @@ const post = (path, body, headers = {}) => fetch(API + path, {
 }).then(r => r.json());
 
 const key = process.env.MAILMANAPI_KEY || (await post("/test-keys", {})).key;
+// A sample job. Yours comes from your records, with its real first day.
+const job = {
+  number: "1042", customer: "Example Builders LLC", site: "200 S Orange Ave, Orlando, FL 32801",
+  firstDay: new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10),
+};
 const notice = await post("/notices", {
   state: "FL",
-  first_day: new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10), // first delivery or first day of work, YYYY-MM-DD
-  site: "200 S Orange Ave, Orlando, FL 32801",
+  first_day: job.firstDay, // first delivery or first day of work, YYYY-MM-DD
+  site: job.site,
   hired_by: "contractor", // or subcontractor, sub_subcontractor
-  hired_by_name: "Example Builders LLC",
+  hired_by_name: job.customer,
   work: "Lumber and building materials",
   company_name: "Example Supply Co",
   company_address: "300 S Adams St, Tallahassee, FL 32301",
   signer: "Maria Example",
-  reference: "1042",
-}, { Authorization: `Bearer ${key}`, "Idempotency-Key": "nto-1042" }); // one notice per job
+  reference: job.number,
+}, { Authorization: `Bearer ${key}`, "Idempotency-Key": `nto-${job.number}` }); // one notice per job
 console.log(notice.owner, notice.order_by, notice.total_cents, notice.notice_url);
 ```
 

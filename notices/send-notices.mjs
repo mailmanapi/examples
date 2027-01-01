@@ -16,9 +16,10 @@ async function call(path, body = {}, key, idempotencyKey) {
 
 const KEY = process.env.MAILMANAPI_KEY || (await call("/test-keys")).key;
 
+// A sample job. Yours come from your records, each with its real first day: the legal deadline counts from it.
 const jobs = [{
   number: "1042", customer: "Example Builders LLC",
-  firstDay: new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10), // three days ago
+  firstDay: new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10),
   site: "301 S Monroe St, Tallahassee, FL 32301",
   // Leave the owner out, and we look it up in the county's property records.
   ownerName: "Example Owner LLC", ownerAddress: "500 S Bronough St, Tallahassee, FL 32399",
