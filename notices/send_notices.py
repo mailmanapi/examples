@@ -1,5 +1,6 @@
 """Make a Florida Notice to Owner for each job. Runs as it is: without MAILMANAPI_KEY it takes a free test key."""
 import json, os, urllib.error, urllib.request
+from datetime import date, timedelta
 
 API = "https://mailmanapi.com/v1"
 
@@ -19,7 +20,7 @@ def call(path, body=None, key=None, idempotency_key=None):
 
 KEY = os.environ.get("MAILMANAPI_KEY") or call("/test-keys")["key"]
 
-jobs = [{"number": "1042", "first_day": "2026-12-21", "customer": "Example Builders LLC",
+jobs = [{"number": "1042", "first_day": str(date.today() - timedelta(days=3)), "customer": "Example Builders LLC",
          "site": "301 S Monroe St, Tallahassee, FL 32301",
          # Leave the owner out, and we look it up in the county's property records.
          "owner_name": "Example Owner LLC", "owner_address": "500 S Bronough St, Tallahassee, FL 32399"}]

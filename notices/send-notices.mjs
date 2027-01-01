@@ -17,7 +17,8 @@ async function call(path, body = {}, key, idempotencyKey) {
 const KEY = process.env.MAILMANAPI_KEY || (await call("/test-keys")).key;
 
 const jobs = [{
-  number: "1042", firstDay: "2026-12-21", customer: "Example Builders LLC",
+  number: "1042", customer: "Example Builders LLC",
+  firstDay: new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10), // three days ago
   site: "301 S Monroe St, Tallahassee, FL 32301",
   // Leave the owner out, and we look it up in the county's property records.
   ownerName: "Example Owner LLC", ownerAddress: "500 S Bronough St, Tallahassee, FL 32399",

@@ -16,6 +16,7 @@ finished notice and pays by card.
 ```python
 # pip install requests
 import os, requests
+from datetime import date, timedelta
 
 API = "https://mailmanapi.com/v1"
 KEY = os.environ.get("MAILMANAPI_KEY") or requests.post(f"{API}/test-keys").json()["key"]
@@ -25,7 +26,7 @@ notice = requests.post(f"{API}/notices", headers={
     "Idempotency-Key": "nto-1042",            # your job number: one notice per job, however often this runs
 }, json={
     "state": "FL",
-    "first_day": "2026-12-21",                # first delivery or first day of work
+    "first_day": str(date.today() - timedelta(days=3)),  # first delivery or first day of work, YYYY-MM-DD
     "site": "200 S Orange Ave, Orlando, FL 32801",
     "hired_by": "contractor",                 # or subcontractor, sub_subcontractor
     "hired_by_name": "Example Builders LLC",
@@ -47,7 +48,7 @@ const post = (path, body, headers = {}) => fetch(API + path, {
 const key = process.env.MAILMANAPI_KEY || (await post("/test-keys", {})).key;
 const notice = await post("/notices", {
   state: "FL",
-  first_day: "2026-12-21", // first delivery or first day of work
+  first_day: new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10), // first delivery or first day of work, YYYY-MM-DD
   site: "200 S Orange Ave, Orlando, FL 32801",
   hired_by: "contractor", // or subcontractor, sub_subcontractor
   hired_by_name: "Example Builders LLC",
@@ -63,7 +64,8 @@ console.log(notice.owner, notice.order_by, notice.total_cents, notice.notice_url
 ## California 20-day preliminary notice
 
 Use `state: "CA"` and add `price`, `contractor_address` and `lender` (`yes`, `none` or `unknown`). Send `owner_name` and
-`owner_address` too: few counties in California publish owners.
+`owner_address` too: few counties in California publish owners. The full call in Python and Node:
+https://mailmanapi.com/guides/california-preliminary-notice-api
 
 ## Build it into a contractor app or a lien deadline tracker
 
