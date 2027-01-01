@@ -7,7 +7,7 @@ https://mailmanapi.com/guides/ai-agent-send-letter-no-account
 The agent writes a [prefilled URL](#mail-one-letter-by-hand) with the letter and both addresses in it, or calls the API or MCP
 server and gets a payment link back. A person checks the pages and pays by card at checkout, and
 [MailmanAPI](https://mailmanapi.com) prints the letter and mails it by USPS. One page is $1.49 by First-Class, $9.80 by
-Certified Mail or $13.16 with the signed return receipt, postage included.
+Certified Mail, $13.16 with the signed return receipt as a PDF or $16.04 with the paper green card, postage included.
 
 An agent that can only open web pages uses the prefilled URL and needs no POST request. The whole job as an agent skill, in
 plain text: https://raw.githubusercontent.com/mailmanapi/postal-mail-mcp/main/skills/send-postal-mail/SKILL.md
@@ -49,7 +49,7 @@ The form asks how to send it. If the person already said so, add `service=first_
 Nothing is mailed or charged before the person pays. The form fills in when a person opens the link in a browser. An
 assistant that opens it sees an empty form, because only a browser reads the part after the `#`.
 
-One page by Certified Mail is $9.80, or $13.16 with an electronic return receipt. First-Class costs much less, and the form
+One page by Certified Mail is $9.80, $13.16 with the return receipt as a PDF or $16.04 with the paper green card. First-Class costs much less, and the form
 shows the exact price before anyone pays. The person can cancel for 30 minutes after paying.
 
 ## Examples in code
@@ -124,6 +124,8 @@ Each one prints the price and the approval link. Nothing is charged or mailed un
 | `letter` / `first_class` | USPS First-Class letter |
 | `letter` / `certified` | Certified Mail, with tracking |
 | `letter` / `certified_err` | Certified Mail with an electronic Return Receipt (the recipient's signature as a PDF) |
+| `letter` / `certified_green_card` | Certified Mail with the paper green card, which USPS mails back signed |
+| `letter` / `certified_restricted` | Restricted Delivery: only the person named may sign, with the green card |
 | `postcard` / `first_class` | A First-Class postcard: 4x6, 6x9 or 6x11 |
 
 Live prices: `curl https://mailmanapi.com/v1/products`, or price a piece without a draft with `POST /v1/quotes`.
