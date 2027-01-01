@@ -73,6 +73,49 @@ const notice = await post("/notices", {
 console.log(notice.owner, notice.order_by, notice.total_cents, notice.notice_url);
 ```
 
+## The answer to POST /v1/notices
+
+A real answer, `201`, from January 1, 2027, for a first day of December 29, 2026 (test key, owner given, ids shortened). `order_by` is a
+date: the last safe day to order. `total_cents` is the price of every copy together, in whole US cents.
+
+```json
+{
+  "id": "job_EXAMPLE",
+  "object": "notice",
+  "mode": "test",
+  "status": "draft",
+  "state": "FL",
+  "reference": "1042",
+  "site": "301 S Monroe St, Tallahassee, FL 32301",
+  "first_day": "2026-12-29",
+  "owner": {
+    "name": "Example Owner LLC",
+    "address": "500 S Bronough St, Tallahassee, FL 32399",
+    "from_record": null
+  },
+  "recipients": [
+    {
+      "mail_id": "mp_EXAMPLE",
+      "role": "Owner",
+      "name": "Example Owner LLC",
+      "address": "500 S Bronough St, Tallahassee, FL 32399",
+      "state": "draft",
+      "tracking_number": null,
+      "total_cents": 2400
+    }
+  ],
+  "total_cents": 2400,
+  "order_by": "2027-02-04",
+  "deadline": "Order by Thu, Feb 4. It has to be in the mail by Sun, Feb 7, 40 days after your first day, and reach the owner before their final payment. Then it counts from the day it’s mailed, even if nobody signs (section 713.18). The days in between are for weekends, holidays and USPS’s first scan. Mailed after day 40, it has to arrive by Fri, Feb 12, your day 45.",
+  "warnings": [],
+  "approval_hash": "1e816e44…",
+  "notice_url": "https://mailmanapi.com/notice/job_EXAMPLE.TOKEN",
+  "pdf_url": "https://mailmanapi.com/notice/job_EXAMPLE.TOKEN/notice.pdf",
+  "proof_url": null,
+  "cancel_until": null
+}
+```
+
 ## California 20-day preliminary notice
 
 Use `state: "CA"` and add `price`, `contractor_address` and `lender` (`yes`, `none` or `unknown`). Send `owner_name` and
@@ -104,7 +147,7 @@ if error.get("code") == "held_on_warning":
 
 | Field | What it is |
 | --- | --- |
-| `order_by` | The last safe day to send it: the law gives 45 days in Florida and 20 in California |
+| `order_by` | A date, YYYY-MM-DD: the last safe day to order. The law gives 45 days in Florida and 20 in California |
 | `recipients` | Everybody who gets a copy, each with its USPS tracking number once it's mailed |
 | `warnings` | What to check before you approve |
 | `proof_url` | One PDF for the job's file: the notice, the tracking numbers and the signed receipts |
